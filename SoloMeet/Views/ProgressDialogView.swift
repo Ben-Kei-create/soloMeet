@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 struct ProgressDialogView: View {
-    let task: Task?
+    let task: HabitTask?
     @Binding var isPresented: Bool
     let onComplete: (Bool) -> Void
 
@@ -211,7 +211,7 @@ struct ProgressDialogView: View {
 
 #Preview {
     ProgressDialogView(
-        task: Task(
+        task: HabitTask(
             title: "朝の瞑想",
             goal: "心を整えて1日をスタート",
             maxim: "今この瞬間に集中する"

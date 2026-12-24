@@ -7,7 +7,7 @@ struct SoloMeetApp: App {
 
     init() {
         let schema = Schema([
-            Task.self,
+            HabitTask.self,
             MeetingLog.self,
             UserProfile.self,
             CoffeeTip.self
@@ -37,35 +37,35 @@ struct SoloMeetApp: App {
         let context = ModelContext(modelContainer)
 
         // Check if data already exists
-        var fetchDescriptor = FetchDescriptor<Task>()
+        let fetchDescriptor = FetchDescriptor<HabitTask>()
         let existingTasks = try? context.fetch(fetchDescriptor)
 
         guard existingTasks?.isEmpty ?? true else { return }
 
         // Create sample tasks
         let sampleTasks = [
-            Task(
+            HabitTask(
                 title: "朝の瞑想",
                 goal: "心を整えて1日をスタート",
                 maxim: "今この瞬間に集中する",
                 frequency: .daily,
-                currentStreak: 3,
+                currentStreak: 0,
                 status: .pending
             ),
-            Task(
+            HabitTask(
                 title: "読書",
                 goal: "月3冊の本を読む",
                 maxim: "知識は無限の力",
                 frequency: .daily,
-                currentStreak: 1,
+                currentStreak: 0,
                 status: .pending
             ),
-            Task(
+            HabitTask(
                 title: "運動",
                 goal: "健康的な体を保つ",
                 maxim: "体が資本",
                 frequency: .daily,
-                currentStreak: 2,
+                currentStreak: 0,
                 status: .pending
             )
         ]
@@ -73,7 +73,7 @@ struct SoloMeetApp: App {
         sampleTasks.forEach { context.insert($0) }
 
         // Create user profile
-        let userProfile = UserProfile(totalBeans: 45, isPremium: false)
+        let userProfile = UserProfile(totalBeans: 0, isPremium: false)
         context.insert(userProfile)
 
         // Initialize 100 coffee tips

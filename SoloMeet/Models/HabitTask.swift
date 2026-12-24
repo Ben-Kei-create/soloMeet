@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 @Model
-final class Task {
+final class HabitTask {
     var title: String
     var goal: String
     var maxim: String

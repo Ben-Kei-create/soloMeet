@@ -1,0 +1,33 @@
+name: SoloMeet
+options:
+  developmentLanguage: ja
+  deploymentTarget:
+    iOS: "17.0"
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: "7R927F3U4V"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    MARKETING_VERSION: 1.0.0
+    SWIFT_VERSION: 5.0
+targets:
+  SoloMeet:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: SoloMeet
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_FILE: SoloMeet/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.fumiakiMogi777.SoloMeet
+        PRODUCT_NAME: SoloMeet
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.productivity
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO

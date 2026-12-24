@@ -3,12 +3,12 @@ import SwiftData
 
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var tasks: [Task]
+    @Query private var tasks: [HabitTask]
     @Query private var userProfile: [UserProfile]
 
     @State private var showProgressDialog = false
     @State private var selectedTaskIndex = 0
-    @State private var progress: Double = 0.65
+    @State private var progress: Double = 0
     @State private var selectedTab: TabType = .home
 
     enum TabType {
@@ -18,7 +18,7 @@ struct ContentView: View {
         case profile
     }
 
-    var currentTask: Task? {
+    var currentTask: HabitTask? {
         guard !tasks.isEmpty else { return nil }
         return tasks[selectedTaskIndex % tasks.count]
     }
@@ -75,11 +75,6 @@ struct ContentView: View {
                     .frame(height: 300)
 
                 Spacer()
-
-                // Bottom Section: Ad Space
-                adBannerSection
-                    .frame(height: 60)
-                    .padding(.bottom, 10)
             }
         }
         .sheet(isPresented: $showProgressDialog) {
@@ -250,5 +245,5 @@ struct CoffeeCupView: Shape {
 
 #Preview {
     ContentView()
-        .modelContainer(for: Task.self, inMemory: true)
+        .modelContainer(for: HabitTask.self, inMemory: true)
 }

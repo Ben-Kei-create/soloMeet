@@ -104,14 +104,3 @@ class StoreKitManager: ObservableObject {
         return product.displayPrice
     }
 }
-
-// Mock products for preview and development
-struct MockStoreKitManager: ObservableObject {
-    @Published var products: [Product] = []
-    @Published var purchasedProductIDs: Set<String> = []
-    @Published var isLoading = false
-
-    init() {
-        // Mock initialization
-    }
-}

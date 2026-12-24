@@ -3,7 +3,7 @@ import SwiftData
 
 struct TaskListView: View {
     @Environment(\.modelContext) private var modelContext
-    @Query private var tasks: [Task]
+    @Query private var tasks: [HabitTask]
     @State private var showNewTaskSheet = false
 
     var body: some View {
@@ -64,7 +64,7 @@ struct TaskListView: View {
 // MARK: - Task Row Component
 
 struct TaskRowView: View {
-    let task: Task
+    let task: HabitTask
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
@@ -152,7 +152,7 @@ struct NewTaskSheetView: View {
 
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("追加") {
-                        let newTask = Task(
+                        let newTask = HabitTask(
                             title: title.trimmingCharacters(in: .whitespaces),
                             goal: goal.trimmingCharacters(in: .whitespaces),
                             maxim: maxim.trimmingCharacters(in: .whitespaces),
@@ -176,5 +176,5 @@ struct NewTaskSheetView: View {
 
 #Preview {
     TaskListView()
-        .modelContainer(for: Task.self, inMemory: true)
+        .modelContainer(for: HabitTask.self, inMemory: true)
 }

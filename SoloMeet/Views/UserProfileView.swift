@@ -6,6 +6,9 @@ struct UserProfileView: View {
     @Query private var userProfiles: [UserProfile]
     @Query(sort: \MeetingLog.date, order: .reverse) private var meetingLogs: [MeetingLog]
 
+    @Environment(\.openURL) private var openURL
+    @State private var showSettings = false
+
     var userProfile: UserProfile? {
         userProfiles.first
     }
@@ -164,32 +167,6 @@ struct UserProfileView: View {
                         .padding(.horizontal, 16)
                     }
 
-                    // Premium section
-                    if userProfile?.isPremium == false {
-                        VStack(spacing: 12) {
-                            HStack(spacing: 12) {
-                                Image(systemName: "crown.fill")
-                                    .font(.system(size: 24))
-                                    .foregroundColor(.yellow)
-
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text("常連客パスにアップグレード")
-                                        .font(.system(size: 16, weight: .semibold, design: .default))
-
-                                    Text("広告なしでご利用いただけます")
-                                        .font(.system(size: 13, weight: .regular, design: .default))
-                                        .foregroundColor(.secondary)
-                                }
-
-                                Spacer()
-                            }
-                            .padding(16)
-                            .background(Color(#colorLiteral(red: 1, green: 0.976, blue: 0.773, alpha: 0.3)))
-                            .cornerRadius(12)
-                            .padding(16)
-                        }
-                    }
-
                     // Settings section
                     VStack(spacing: 8) {
                         Text("設定")
@@ -201,17 +178,9 @@ struct UserProfileView: View {
                             SettingRowView(
                                 title: "通知設定",
                                 icon: "bell.fill",
-                                action: {}
+                                action: { showSettings = true }
                             )
 
-                            Divider()
-                                .padding(.vertical, 0)
-
-                            SettingRowView(
-                                title: "データをエクスポート",
-                                icon: "square.and.arrow.up.fill",
-                                action: {}
-                            )
 
                             Divider()
                                 .padding(.vertical, 0)
@@ -219,7 +188,11 @@ struct UserProfileView: View {
                             SettingRowView(
                                 title: "ヘルプ & フィードバック",
                                 icon: "questionmark.circle.fill",
-                                action: {}
+                                action: {
+                                    if let url = URL(string: "https://www.givetex.org/apps/solomeet/support/") {
+                                        openURL(url)
+                                    }
+                                }
                             )
                         }
                         .background(Color.white)
@@ -233,6 +206,9 @@ struct UserProfileView: View {
             }
             .background(Color(#colorLiteral(red: 0.98, green: 0.96, blue: 0.92, alpha: 1)))
             .navigationBarTitleDisplayMode(.inline)
+            .sheet(isPresented: $showSettings) {
+                SettingsView()
+            }
         }
     }
 
