@@ -27,6 +27,30 @@ final class HabitTask {
         self.currentStreak = currentStreak
         self.status = status
     }
+
+    var isCompletedToday: Bool {
+        guard let lastCompletedDate else { return false }
+        return Calendar.current.isDateInToday(lastCompletedDate)
+    }
+
+    func refreshForNewDay(now: Date = Date()) {
+        let calendar = Calendar.current
+
+        if let lastCompletedDate {
+            if calendar.isDateInToday(lastCompletedDate) {
+                return
+            }
+            if !calendar.isDateInYesterday(lastCompletedDate) {
+                currentStreak = 0
+            }
+        } else {
+            currentStreak = 0
+        }
+
+        if frequency == .daily, status != .pending {
+            status = .pending
+        }
+    }
 }
 
 enum TaskFrequency: String, Codable {

@@ -1,10 +1,11 @@
 import SwiftUI
 import SwiftData
+import UIKit
 
 struct ProgressDialogView: View {
     let task: HabitTask?
     @Binding var isPresented: Bool
-    let onComplete: (Bool) -> Void
+    let onComplete: (_ success: Bool, _ failureReason: String?) -> Void
 
     @Environment(\.modelContext) private var modelContext
     @Query private var coffeeTips: [CoffeeTip]
@@ -148,11 +149,21 @@ struct ProgressDialogView: View {
                 }
 
                 Button(action: {
-                    // Unlock a random coffee tip if task is completed
-                    if selectedStatus == .completed {
+                    if selectedStatus == .completed, task?.isCompletedToday != true {
                         unlockRandomCoffeeTip()
                     }
-                    onComplete(selectedStatus == .completed || selectedStatus == .partial)
+                    if let task {
+                        switch selectedStatus {
+                        case .completed:
+                            task.status = .completed
+                        case .partial:
+                            task.status = .partial
+                        case .failed:
+                            task.status = .pending
+                        }
+                    }
+                    let succeeded = selectedStatus == .completed || selectedStatus == .partial
+                    onComplete(succeeded, succeeded ? nil : failureReason)
                     isPresented = false
                     impactHaptic()
                 }) {
@@ -217,7 +228,7 @@ struct ProgressDialogView: View {
             maxim: "今この瞬間に集中する"
         ),
         isPresented: .constant(true),
-        onComplete: { _ in }
+        onComplete: { _, _ in }
     )
-    .modelContainer(for: CoffeeTip.self, inMemory: true)
+    .modelContainer(for: [HabitTask.self, CoffeeTip.self, MeetingLog.self, UserProfile.self], inMemory: true)
 }

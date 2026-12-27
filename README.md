@@ -1,114 +1,62 @@
 # ソロ会議 (SoloMeet)
 
-自分との作戦会議を楽しむ、落ち着いたカフェテーマの習慣化アプリ。
+朝のひとり会議のための、端末完結の習慣アプリです。
 
-## 🎯 コンセプト
+## コンセプト
 
-- **爆速起動**：スプラッシュ画面なし、起動時に最優先の「問いかけ」を中央に表示
-- **対話型UI**：カップをタップして進捗を報告するダイアログ形式
-- **コーヒーをモチーフ**：進捗がカップの液体として可視化される
-- **豆知識アンロック**：タスク完了時にコーヒー関連の知識を獲得
+- 起動後すぐに今日のゴールを表示する
+- カップをタップして進捗を記録する
+- 進捗をコーヒーカップの液体で可視化する
+- タスク達成でコーヒー豆知識を解放する
 
-## 📁 プロジェクト構造
+## プロジェクト構造
 
 ```
 soloMeet/
-├── SoloMeetApp.swift          # アプリエントリーポイント
-├── Models/
-│   ├── Task.swift             # 習慣タスクモデル
-│   ├── MeetingLog.swift        # 完了ログモデル
-│   ├── UserProfile.swift       # ユーザー情報モデル
-│   └── CoffeeTip.swift         # 豆知識モデル
-├── Views/
-│   ├── ContentView.swift       # メイン画面（コーヒーカップUI）
-│   └── ProgressDialogView.swift # 進捗報告ダイアログ
-├── Theme/
-│   └── Colors.swift            # カラーパレット定義
-├── Utils/
-│   └── Extensions.swift        # 便利拡張機能
-└── Info.plist                  # アプリ設定ファイル
+├── project.yml
+├── AppStore_Metadata.md
+├── SUBMISSION.md
+└── SoloMeet/
+    ├── SoloMeetApp.swift
+    ├── Info.plist
+    ├── PrivacyInfo.xcprivacy
+    ├── Models/
+    ├── Views/
+    ├── Theme/
+    ├── Utils/
+    └── Assets.xcassets/
 ```
 
-## 🔧 使用方法（Xcodeでのセットアップ）
+## 必要環境
 
-### 1. Xcode 15以上で新しいSwiftUIプロジェクトを作成
+- iOS 17.0 以上
+- Xcode 15 以上
+- XcodeGen（`project.yml` から `.xcodeproj` を生成）
+
+## セットアップ
 
 ```bash
-# 既存のgitリポジトリからファイルをコピー
-cp -r soloMeet/* /path/to/your/xcode/project/
+brew install xcodegen
+xcodegen generate
+open SoloMeet.xcodeproj
 ```
 
-### 2. 必要なフレームワークの確認
+Bundle ID: `com.fumiakiMogi777.SoloMeet`
 
-- iOS 17.0以上
-- SwiftUI
-- SwiftData
-- Combine（必要に応じて）
+## 主な機能
 
-### 3. ビルド設定
+- ホームでのゴール表示とコーヒーカップ進捗
+- タスクの追加・削除
+- 朝7時 / 夜6時のローカル通知
+- コーヒー豆知識 100件
+- プロフィールでの完了記録
+- サポート / プライバシーポリシーへのリンク
 
-1. Xcodeで `SoloMeetApp.swift` をターゲットメンバーシップで主アプリに追加
-2. Info.plistをプロジェクト設定に統合
-3. Bundle Identifierを設定 (例: com.yourcompany.solomeet)
+データは SwiftData で端末内に保存します。アカウント、広告、解析、App 内課金（1.0）はありません。
 
-## 📱 主な機能
+## 申請
 
-### Phase 1: 基盤構築
-- ✅ SwiftDataモデル定義
-- ✅ スプラッシュレスな起動UI
-- ✅ 広告表示スペース（下部固定）
+手順とメタデータは `SUBMISSION.md` と `AppStore_Metadata.md` を参照してください。
 
-### Phase 2: コーヒー・プログレスUI
-- ✅ 液体が溜まるコーヒーカップアニメーション
-- ✅ 進捗をカップの喫水線で表現
-
-### Phase 3: 対話型エンジン
-- ✅ 進捗報告ダイアログ
-- ✅ ハプティックフィードバック
-- ⏳ 通知機能（実装予定）
-
-### Phase 4: 継続の仕組み
-- ⏳ 100個の豆知識データ管理
-- ⏳ StoreKit 2による「店主に奢る」機能
-- ⏳ 広告除去プレミアムパス
-
-## 🎨 デザイン仕様
-
-### カラーパレット
-- **Coffee Brown**: #3E2723 (メインカラー)
-- **Cream**: #FFF9C4 (アクセント)
-- **Pure White**: #FFFFFF (背景)
-
-### タイムベースの背景色
-- **朝（6時-12時）**: 浅く明るいトーン
-- **昼（12時-18時）**: ニュートラルなトーン
-- **夜（18時-6時）**: 深く落ち着いたトーン
-
-## 🔄 データフロー
-
-1. **起動時**：UserProfileから前回の失敗理由を読み込み
-2. **タスク選択**：tasksのリストから最優先を表示
-3. **進捗報告**：ProgressDialogで成否を入力
-4. **ログ保存**：MeetingLogに結果を記録、進捗を更新
-5. **豆知識解除**：完了時にCoffeeTipをアンロック
-
-## 💾 SwiftData永続化
-
-アプリはSwiftDataを使用して以下をローカルに保存：
-- ユーザーのタスク進捗
-- 日次の完了ログ
-- アンロック済みの豆知識
-- ユーザープロフィール
-
-初回起動時にサンプルデータが自動注入されます。
-
-## 🚀 次のステップ
-
-1. **通知機能の実装**：UserNotificationsを使用した朝の「問いかけ」
-2. **豆知識データベース**：100個のコーヒー関連知識を追加
-3. **分析・統計**：ストリーク、完了率、トレンド表示
-4. **ソーシャル機能**：他ユーザーとの習慣共有（オプション）
-
-## 📄 ライセンス
-
-MIT License
+- サポート: https://www.givetex.org/apps/solomeet/support/
+- プライバシー: https://www.givetex.org/apps/solomeet/privacy/

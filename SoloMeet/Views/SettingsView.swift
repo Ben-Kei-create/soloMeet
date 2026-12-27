@@ -1,16 +1,19 @@
 import SwiftUI
+import UIKit
+import UserNotifications
 
 struct SettingsView: View {
-    @State private var notificationsEnabled = true
-    @State private var morningNotificationTime = Date()
-    @State private var eveningNotificationTime = Date()
+    @Environment(\.openURL) private var openURL
+    @State private var notificationsEnabled = false
+    @State private var authorizationStatus: UNAuthorizationStatus = .notDetermined
     @State private var showNotificationAlert = false
+    @State private var showDeniedAlert = false
+    @State private var isSyncingToggle = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
-                    // Notifications Section
                     VStack(alignment: .leading, spacing: 12) {
                         Text("通知設定")
                             .font(.system(size: 18, weight: .bold, design: .default))
@@ -21,25 +24,22 @@ struct SettingsView: View {
                                 HStack(spacing: 12) {
                                     Image(systemName: "bell.fill")
                                         .font(.system(size: 16))
-                                        .foregroundColor(Color(#colorLiteral(red: 0.243, green: 0.157, blue: 0.137, alpha: 1)))
+                                        .foregroundColor(SoloMeetColors.coffeeBrown)
                                         .frame(width: 24)
 
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text("通知を有効化")
                                             .font(.system(size: 16, weight: .semibold, design: .default))
 
-                                        Text("朝と夜に最優先タスクのリマインダーを受け取ります")
+                                        Text("朝と夜にリマインダーを受け取ります")
                                             .font(.system(size: 12, weight: .regular, design: .default))
                                             .foregroundColor(.secondary)
                                     }
                                 }
                             }
-                            .onChange(of: notificationsEnabled) { oldValue, newValue in
-                                if newValue {
-                                    NotificationManager.shared.scheduleNotifications()
-                                } else {
-                                    NotificationManager.shared.cancelAllNotifications()
-                                }
+                            .onChange(of: notificationsEnabled) { _, newValue in
+                                guard !isSyncingToggle else { return }
+                                handleNotificationToggle(newValue)
                             }
 
                             Divider()
@@ -52,7 +52,7 @@ struct SettingsView: View {
 
                                         Spacer()
 
-                                        Text("7:00 AM")
+                                        Text("7:00")
                                             .font(.system(size: 14, weight: .regular, design: .default))
                                             .foregroundColor(.secondary)
                                     }
@@ -63,7 +63,7 @@ struct SettingsView: View {
 
                                         Spacer()
 
-                                        Text("6:00 PM")
+                                        Text("18:00")
                                             .font(.system(size: 14, weight: .regular, design: .default))
                                             .foregroundColor(.secondary)
                                     }
@@ -88,7 +88,7 @@ struct SettingsView: View {
                                     .alert("通知設定", isPresented: $showNotificationAlert) {
                                         Button("確認") { }
                                     } message: {
-                                        Text("朝7時と夜6時に、タスク関連の通知が配信されます。")
+                                        Text("朝7時と夜6時に、端末内のローカル通知が配信されます。")
                                     }
                                 }
                             }
@@ -98,32 +98,37 @@ struct SettingsView: View {
                         .cornerRadius(12)
                     }
 
-                    // About Section
                     VStack(alignment: .leading, spacing: 12) {
                         Text("アプリについて")
                             .font(.system(size: 18, weight: .bold, design: .default))
                             .padding(.horizontal, 16)
 
                         VStack(spacing: 12) {
-                            SettingRowView(
+                            SettingsInfoRowView(
                                 title: "アプリバージョン",
                                 value: "1.0.0"
                             )
 
                             Divider()
 
-                            SettingRowView(
+                            SettingsInfoRowView(
                                 title: "開発者",
-                                value: "Solo Meet Team"
+                                value: "GiveTex"
                             )
 
                             Divider()
 
-                            SettingRowView(
-                                title: "プライバシーポリシー",
-                                value: "表示",
-                                isLink: true
-                            )
+                            Button {
+                                if let url = URL(string: "https://www.givetex.org/apps/solomeet/privacy/") {
+                                    openURL(url)
+                                }
+                            } label: {
+                                SettingsInfoRowView(
+                                    title: "プライバシーポリシー",
+                                    value: "表示",
+                                    isLink: true
+                                )
+                            }
                         }
                         .padding(16)
                         .background(Color.white)
@@ -137,11 +142,63 @@ struct SettingsView: View {
             .background(Color(#colorLiteral(red: 0.98, green: 0.96, blue: 0.92, alpha: 1)))
             .navigationTitle("設定")
             .navigationBarTitleDisplayMode(.inline)
+            .onAppear(perform: refreshNotificationState)
+            .alert("通知がオフです", isPresented: $showDeniedAlert) {
+                Button("設定を開く") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                }
+                Button("閉じる", role: .cancel) {
+                    isSyncingToggle = true
+                    notificationsEnabled = false
+                    isSyncingToggle = false
+                }
+            } message: {
+                Text("通知を使うには、iOSの設定でソロ会議の通知を許可してください。")
+            }
+        }
+    }
+
+    private func refreshNotificationState() {
+        NotificationManager.shared.authorizationStatus { status in
+            authorizationStatus = status
+            isSyncingToggle = true
+            notificationsEnabled = (status == .authorized || status == .provisional)
+            isSyncingToggle = false
+        }
+    }
+
+    private func handleNotificationToggle(_ enabled: Bool) {
+        if enabled {
+            switch authorizationStatus {
+            case .notDetermined:
+                NotificationManager.shared.requestNotificationPermission { granted in
+                    authorizationStatus = granted ? .authorized : .denied
+                    isSyncingToggle = true
+                    notificationsEnabled = granted
+                    isSyncingToggle = false
+                    if !granted {
+                        showDeniedAlert = true
+                    }
+                }
+            case .denied:
+                isSyncingToggle = true
+                notificationsEnabled = false
+                isSyncingToggle = false
+                showDeniedAlert = true
+            case .authorized, .provisional, .ephemeral:
+                NotificationManager.shared.scheduleNotifications()
+            @unknown default:
+                break
+            }
+        } else if authorizationStatus == .authorized || authorizationStatus == .provisional {
+            NotificationManager.shared.cancelAllNotifications()
         }
     }
 }
 
-struct SettingRowView: View {
+struct SettingsInfoRowView: View {
     let title: String
     let value: String
     let isLink: Bool

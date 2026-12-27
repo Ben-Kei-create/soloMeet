@@ -88,10 +88,9 @@ struct CoffeeTipsView: View {
                             .font(.system(size: 12, weight: .regular, design: .default))
                             .foregroundColor(.secondary)
                     }
-
-                    .padding(20)
-                    .background(Color(#colorLiteral(red: 1, green: 0.976, blue: 0.773, alpha: 0.5)))
                 }
+                .padding(20)
+                .background(Color(#colorLiteral(red: 1, green: 0.976, blue: 0.773, alpha: 0.5)))
 
                 // Search bar
                 HStack {
@@ -268,5 +267,5 @@ struct CoffeeTipCardView: View {
 
 #Preview {
     CoffeeTipsView()
-        .modelContainer(for: CoffeeTip.self, inMemory: true)
+        .modelContainer(for: [HabitTask.self, CoffeeTip.self, UserProfile.self, MeetingLog.self], inMemory: true)
 }
