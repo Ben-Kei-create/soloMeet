@@ -16,8 +16,8 @@ struct SoloMeetApp: App {
 
         do {
             modelContainer = try ModelContainer(for: schema, configurations: [modelConfiguration])
-            // Initialize sample data on first launch
             initializeSampleData()
+            refreshDailyState()
         } catch {
             fatalError("Could not initialize ModelContainer: \(error)")
         }
@@ -28,7 +28,14 @@ struct SoloMeetApp: App {
             ContentView()
                 .modelContainer(modelContainer)
                 .onAppear {
-                    NotificationManager.shared.requestNotificationPermission()
+                    NotificationManager.shared.clearBadge()
+                    NotificationManager.shared.authorizationStatus { status in
+                        if status == .notDetermined {
+                            NotificationManager.shared.requestNotificationPermission()
+                        } else if status == .authorized || status == .provisional {
+                            NotificationManager.shared.scheduleNotifications()
+                        }
+                    }
                 }
         }
     }
@@ -36,13 +43,11 @@ struct SoloMeetApp: App {
     private func initializeSampleData() {
         let context = ModelContext(modelContainer)
 
-        // Check if data already exists
         let fetchDescriptor = FetchDescriptor<HabitTask>()
         let existingTasks = try? context.fetch(fetchDescriptor)
 
         guard existingTasks?.isEmpty ?? true else { return }
 
-        // Create sample tasks
         let sampleTasks = [
             HabitTask(
                 title: "朝の瞑想",
@@ -72,11 +77,9 @@ struct SoloMeetApp: App {
 
         sampleTasks.forEach { context.insert($0) }
 
-        // Create user profile
         let userProfile = UserProfile(totalBeans: 0, isPremium: false)
         context.insert(userProfile)
 
-        // Initialize 100 coffee tips
         CoffeeTipsDatabase.tips.forEach { tipData in
             let tip = CoffeeTip(
                 id: tipData.id,
@@ -92,6 +95,26 @@ struct SoloMeetApp: App {
             try context.save()
         } catch {
             print("Failed to save sample data: \(error)")
+        }
+    }
+
+    private func refreshDailyState() {
+        let context = ModelContext(modelContainer)
+        let tasks = (try? context.fetch(FetchDescriptor<HabitTask>())) ?? []
+        tasks.forEach { $0.refreshForNewDay() }
+
+        if let profile = try? context.fetch(FetchDescriptor<UserProfile>()).first {
+            profile.lastLoginDate = Date()
+            profile.currentStreak = tasks.map(\.currentStreak).max() ?? 0
+            profile.totalTasksCompleted = (try? context.fetch(FetchDescriptor<MeetingLog>()))?
+                .filter(\.successStatus)
+                .count ?? profile.totalTasksCompleted
+        }
+
+        do {
+            try context.save()
+        } catch {
+            print("Failed to refresh daily state: \(error)")
         }
     }
 }

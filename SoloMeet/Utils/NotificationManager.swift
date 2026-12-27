@@ -1,43 +1,49 @@
+import Foundation
 import UserNotifications
-import SwiftData
 
-struct NotificationManager {
+final class NotificationManager {
     static let shared = NotificationManager()
 
     private init() {}
 
-    func requestNotificationPermission() {
+    func requestNotificationPermission(completion: ((Bool) -> Void)? = nil) {
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { granted, error in
-            if granted {
-                DispatchQueue.main.async {
-                    UIApplication.shared.registerForRemoteNotifications()
-                }
-                scheduleNotifications()
-            } else if let error = error {
+            if let error {
                 print("Notification permission error: \(error.localizedDescription)")
+            }
+            if granted {
+                self.scheduleNotifications()
+            }
+            DispatchQueue.main.async {
+                completion?(granted)
+            }
+        }
+    }
+
+    func authorizationStatus(completion: @escaping (UNAuthorizationStatus) -> Void) {
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            DispatchQueue.main.async {
+                completion(settings.authorizationStatus)
             }
         }
     }
 
     func scheduleNotifications() {
-        // Remove all existing notifications
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
-
-        // Schedule daily morning notification at 7:00 AM
         scheduleMorningNotification()
-
-        // Schedule evening reminder at 6:00 PM
         scheduleEveningNotification()
+    }
+
+    func clearBadge() {
+        UNUserNotificationCenter.current().setBadgeCount(0)
     }
 
     private func scheduleMorningNotification() {
         let morningContent = UNMutableNotificationContent()
         morningContent.title = "おはようございます☕"
-        morningContent.body = "今日も一緒に頑張ろう！まずは最初のタスクから始めましょう。"
         morningContent.sound = .default
-        morningContent.badge = NSNumber(value: 1)
+        morningContent.badge = 1
 
-        // Add motivational messages based on previous day
         let motivationalMessages = [
             "昨日の努力は必ず報われます",
             "完璧を目指さず、続けることが大切です",
@@ -48,20 +54,22 @@ struct NotificationManager {
             "コーヒーを飲みながら、今日のゴールを思い出そう",
             "失敗は成功への道。進み続けることが重要です"
         ]
-
-        if let randomMessage = motivationalMessages.randomElement() {
-            morningContent.body = randomMessage
-        }
+        morningContent.body = motivationalMessages.randomElement()
+            ?? "今日も一緒に頑張ろう！まずは最初のタスクから始めましょう。"
 
         var dateComponents = DateComponents()
         dateComponents.hour = 7
         dateComponents.minute = 0
 
         let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
-        let request = UNNotificationRequest(identifier: "morningNotification", content: morningContent, trigger: trigger)
+        let request = UNNotificationRequest(
+            identifier: "morningNotification",
+            content: morningContent,
+            trigger: trigger
+        )
 
         UNUserNotificationCenter.current().add(request) { error in
-            if let error = error {
+            if let error {
                 print("Error scheduling morning notification: \(error.localizedDescription)")
             }
         }
@@ -78,25 +86,21 @@ struct NotificationManager {
         dateComponents.minute = 0
 
         let trigger = UNCalendarNotificationTrigger(dateMatching: dateComponents, repeats: true)
-        let request = UNNotificationRequest(identifier: "eveningNotification", content: eveningContent, trigger: trigger)
+        let request = UNNotificationRequest(
+            identifier: "eveningNotification",
+            content: eveningContent,
+            trigger: trigger
+        )
 
         UNUserNotificationCenter.current().add(request) { error in
-            if let error = error {
+            if let error {
                 print("Error scheduling evening notification: \(error.localizedDescription)")
-            }
-        }
-    }
-
-    func checkPendingNotifications() {
-        UNUserNotificationCenter.current().getPendingNotificationRequests { requests in
-            print("Pending notifications: \(requests.count)")
-            for request in requests {
-                print("- \(request.identifier): \(request.content.title)")
             }
         }
     }
 
     func cancelAllNotifications() {
         UNUserNotificationCenter.current().removeAllPendingNotificationRequests()
+        clearBadge()
     }
 }

@@ -1,251 +1,243 @@
-# App Store Connect メタデータ
+# App Store Connect メタデータ（ソロ会議 / SoloMeet 1.0.0）
 
-## 📱 基本情報
-
-### アプリ名
-**ソロ会議 — 朝のひとり戦略会**
-
-### サブタイトル（iOS 14+）
-**朝5分の問いかけで、習慣は続く**
+申請時はこのファイルの文面を App Store Connect に貼り付けてください。
+アプリ本体の UI は日本語のみです。英語ローカライズはストア掲載用です。
 
 ---
 
-## 📖 説明文
+## 基本情報
 
-### 概要（最初の2行が勝負）
+| 項目 | 値 |
+|---|---|
+| アプリ名（日本語） | ソロ会議 |
+| アプリ名（英語） | SoloMeet |
+| サブタイトル（日本語・30文字以内） | 朝5分の問いかけで、習慣は続く |
+| サブタイトル（英語・30文字以内） | A quiet morning habit check-in |
+| Bundle ID | `com.fumiakiMogi777.SoloMeet` |
+| SKU | `solomeet-ios-1` |
+| バージョン | 1.0.0 |
+| ビルド | 1 |
+| 主カテゴリ | 仕事効率化（Productivity） |
+| 副カテゴリ | ライフスタイル（Lifestyle） |
+| 対象年齢 | 4+ |
+| 価格 | 無料 |
+| App 内課金 | なし（1.0 では未提供） |
+| 著作権 | 2026 GiveTex |
+
+文字数確認:
+- 日本語サブタイトル「朝5分の問いかけで、習慣は続く」= 15文字
+- 英語サブタイトル “A quiet morning habit check-in” = 30文字
+
+---
+
+## プロモーションテキスト（任意・170文字以内）
+
+### 日本語
+```
+朝の5分だけ、自分に問いかける。カップをタップして進捗を残す、静かな習慣アプリです。データは端末内だけに保存します。
+```
+
+### English
+```
+A quiet five-minute morning check-in. Tap the cup, record today’s progress, and keep a simple habit. All data stays on your device.
+```
+
+---
+
+## 説明文
+
+### 日本語
 ```
 「朝、コーヒーをすすりながら、自分に問いかける。」
 
-忙しい朝、5分だけ。自分の目標と向き合う習慣化アプリ。
-進捗がコーヒーカップに溜まっていく。その満足感が、明日も続ける力になる。
-```
+忙しい朝でも、5分だけ自分の目標と向き合える習慣アプリです。進捗はコーヒーカップの液体として溜まっていきます。
 
-### フル説明文
-```
-■ こんなあなたへ
-
-□ 朝が忙しく、目標に向き合う時間がない
-□ アプリは続かない。通知も見逃す
-□ やることリストは長いけど、「何から始めるか」がわからない
-□ ストレスなく、続く習慣化の仕組みが欲しい
+■ こんな人へ
+・朝が忙しく、目標に向き合う時間がない
+・複雑な習慣アプリが続かない
+・やることが多く、何から始めるか迷う
+・シンプルで続く仕組みがほしい
 
 ■ ソロ会議とは
-
-あなたと、あなたただけのための「朝の戦略会議」。
-
-毎朝、これ以上ないほどシンプルな問いかけが届きます：
-「今日のゴールは何ですか？」
-
-カップをタップして、「完了」を押す。たったこれだけ。
-進捗はコーヒーカップに液体として溜まっていきます。
-
-■ 3つの約束
-
-1️⃣ 【爆速】
-   スプラッシュ画面なし。起動時に問いかけが目の前に。
-   返答は1秒。朝の1分を奪いません。
-
-2️⃣ 【カフェの落ち着き】
-   時間帯で背景色が変わる。朝は明るく、夜は深く。
-   まるでカフェにいるような、落ち着いた空間が広がります。
-
-3️⃣ 【満足感】
-   進捗がビジュアルで返ってくる。
-   コーヒーカップが徐々に満たされていく喜び。
-   継続日数によって、豆の色が変わる。
-   小さな成功の積み重ねが、大きな自信に変わる。
+あなた専用の「朝のひとり戦略会議」です。
+ホームでは今日のゴールとモットーが表示され、カップをタップして「達成した / 一部達成 / 達成できなかった」を記録します。
 
 ■ 主な機能
+・朝7時と夜6時のローカル通知
+　端末内だけでリマインダーを届けます。許可は初回起動時に確認し、設定から変更できます。
+・コーヒーカップの進捗表示
+　今日のタスク完了に合わせて、カップの液体が増えます。
+・タスク管理
+　タイトル、目的、モットー、頻度を登録できます。連続達成日数も表示します。
+・コーヒー豆知識
+　タスクを達成するたびに、焙煎・産地・抽出などの豆知識が1件ずつ解放されます（全100件）。
+・プロフィールと記録
+　今週・今月の完了数、達成率、連続記録を端末内のログから表示します。
+・時間帯で変わる背景
+　朝・昼・夜で、カフェのような落ち着いた色合いに変わります。
 
-✅ **朝の問いかけ通知**
-   毎朝7時、あなたの最優先タスクを思い出させます。
-   パーソナライズされたメッセージが、
-   「忙しい朝でも5分はドリップできる」と背中を押します。
+■ プライバシー
+アカウント登録はありません。タスクと記録は端末内に保存し、開発者サーバーへ送信しません。広告もトラッキングもありません。
 
-✅ **視覚的な進捗管理**
-   コーヒーカップの液体=今日の進捗。
-   定性的な「満足感」を定量的に感じられます。
+プライバシーポリシー:
+https://www.givetex.org/apps/solomeet/privacy/
 
-✅ **継続の記録**
-   ストリーク（連続達成日数）を自動記録。
-   豆の色が段階的に変わり、
-   「今、この瞬間が特別だ」と感じさせます。
+サポート:
+https://www.givetex.org/apps/solomeet/support/
+```
 
-✅ **コーヒー豆知識の解放**
-   タスクを完了するたびに、
-   コーヒー関連の知識が徐々にアンロック。
-   実用的で、ちょっと楽しい情報が100個待っています。
+### English
+```
+A quiet morning check-in with yourself.
 
-✅ **カフェテーマの世界観**
-   朝のやさしい光、昼のニュートラルなトーン、
-   夜の深い落ち着き。
-   時間帯によって色が変わる背景で、
-   アプリはあなたのプライベートカフェになります。
+SoloMeet is a simple habit app for busy mornings. Open the app, read today’s goal, and tap the coffee cup to record whether you followed through. Progress fills the cup.
 
-✅ **応援のチップ機能**
-   好きなコーヒーを「店主（アプリ）」に奢ることで、
-   あなたの決意を再確認。
-   コーヒーカップがさらに豪華に装飾されます。
+What you can do
+- See today’s goal and motto on the home screen
+- Log completed, partial, or missed progress
+- Keep a local task list with streaks
+- Unlock one coffee fact each time you complete a task (100 facts in total)
+- Review weekly and monthly completion on the profile screen
+- Receive optional local reminders at 7:00 and 18:00
 
-■ ユーザーの声
+Privacy
+No account is required. Tasks and logs stay on device. The app does not send personal data to a developer server, show ads, or track users.
 
-「朝7時の通知が、心強い。
- 5分で完了するから続く。
- コーヒーカップが満杯になる瞬間が、
- 今日1日の頑張りに変わっている。」
+Privacy Policy:
+https://www.givetex.org/apps/solomeet/privacy/
 
-「習慣化アプリは山ほどあるけど、
- このアプリは『続く』。
- なぜなら『1秒で終わる』から。
- 忙しい朝には、これが全て。」
+Support:
+https://www.givetex.org/apps/solomeet/support/
 
-「豆の色が変わるのが楽しくて、
- 毎日続けたくなる。
- ゲームみたいだけど、ちゃんと効く。」
-
-■ 対象者
-
-✓ 朝の5分を大切にしたい人
-✓ 習慣化したいけど、複雑なアプリは続かない人
-✓ ビジュアルで報酬を感じたい人
-✓ 「完璧」よりも「続ける」ことを重視する人
-✓ カフェの空気感が好きな人
-
-■ 開発者からのメッセージ
-
-忙しい朝、あなたは何度も「続かない」を経験したと思います。
-
-でも、それは あなたの責任じゃない。
-アプリが複雑すぎるんです。
-
-ソロ会議は、
-シンプルさ、視覚的な満足感、
-そして「1秒で終わる」という約束で、
-習慣化を支えます。
-
-朝のコーヒーを一杯飲むくらいの時間で、
-自分の1日を整える。
-
-そのお手伝いをさせてください。
-
----
-
-プライバシーポリシー: [URL]
-サポート: support@solomeet.app
+The in-app interface is Japanese.
 ```
 
 ---
 
-## 🔑 キーワード（最大100文字）
+## キーワード（100文字以内・カンマ区切り・スペースなし）
 
+### 日本語（App Store Connect の日本語ロケール）
 ```
-習慣化, 朝, ルーティン, 目標管理, モチベーション, タスク管理, ストリーク,
-パーソナライズ, マインドフルネス, 瞑想, 生産性, コーヒー, リラックス
-```
-
-**文字数**: 約85文字 ✓
-
----
-
-## 📊 その他の設定
-
-### サポートURL
-```
-https://solomeet.app/support
+習慣化,朝活,ルーティン,目標,タスク管理,ストリーク,生産性,コーヒー,習慣,リマインダー,朝,継続
 ```
 
-### プライバシーポリシーURL
+### English
 ```
-https://solomeet.app/privacy
-```
-
-### カテゴリ
-- **主カテゴリ**: 生産性
-- **副カテゴリ**: ライフスタイル
-
-### コンテンツレーティング
-- 対象年齢: 4+
-- 暴力: なし
-- 不適切なコンテンツ: なし
-
----
-
-## 🎨 スクリーンショット（キラーショット）戦略
-
-### スクリーンショット構成（5枚）
-
-#### 1️⃣ **タイトルスクリーンショット**
-```
-背景: 朝の柔らかい背景色
-中央: 大きく「ソロ会議」
-下部: 「朝5分の問いかけで、習慣は続く」
-```
-
-#### 2️⃣ **朝の問いかけ画面**
-```
-「昨日は時間がなかったようですが、
- 今日は5分だけドリップしますか？」
-
-← パーソナライズされたメッセージ！
-← ユーザーに「見守られている感」を与える
-```
-
-#### 3️⃣ **コーヒーカップの進捗**
-```
-コーヒーカップが75%満杯
-下部: 「75% 完了」
-← 視覚的な満足感を表現
-```
-
-#### 4️⃣ **ストリーク & 豆の色変化**
-```
-「連続達成: 30日」
-豆の色が深いブラウンに変わっている様子を表現
-← 継続の喜びを表現
-```
-
-#### 5️⃣ **全体のオファー**
-```
-「朝のひとり会議で、今日が変わる」
-タブナビゲーション表示（ホーム、タスク、豆知識、プロフィール）
-← 豊富な機能をさらっと見せる
+habit,routine,morning,task,streak,productivity,coffee,reminder,goals,journal
 ```
 
 ---
 
-## 📋 Info.plist に追加すべき項目
+## URL
 
-```xml
-<!-- 説明用 -->
-<key>NSAppTransportSecurity</key>
-<dict>
-    <key>NSAllowsArbitraryLoads</key>
-    <false/>
-</dict>
+| 項目 | URL |
+|---|---|
+| サポート URL | https://www.givetex.org/apps/solomeet/support/ |
+| プライバシーポリシー URL | https://www.givetex.org/apps/solomeet/privacy/ |
+| マーケティング URL（任意） | https://www.givetex.org/apps/solomeet/support/ |
 
-<!-- ローカライゼーション対応 -->
-<key>CFBundleLocalizations</key>
-<array>
-    <string>ja</string>
-    <string>en</string>
-</array>
+問い合わせ先（サポートページ記載）: contact[at]givetex.org（[at] を @ に置き換え）
 
-<!-- アプリ説明（オプション） -->
-<key>CFBundleDisplayName</key>
-<string>ソロ会議</string>
+---
+
+## App のプライバシー（Data Not Collected）
+
+App Store Connect の「App のプライバシー」では **データを収集していない** を選択してください。
+
+チェックリスト:
+- [ ] トラッキング: いいえ
+- [ ] データの収集: いいえ（Data Not Collected）
+- [ ] 連絡先情報: 収集しない
+- [ ] 健康とフィットネス: 収集しない
+- [ ] 財務情報: 収集しない
+- [ ] 位置情報: 収集しない
+- [ ] 機密情報: 収集しない
+- [ ] 連絡先: 収集しない
+- [ ] ユーザコンテンツ（収集の定義に該当する開発者側の取得）: しない。タスク文は端末内 SwiftData のみ
+- [ ] 閲覧履歴: 収集しない
+- [ ] 検索履歴: 収集しない
+- [ ] ID: 収集しない
+- [ ] 購入: 1.0 では App 内課金なし
+- [ ] 使用状況データ: 収集しない
+- [ ] 診断: 収集しない
+- [ ] その他のデータ: 収集しない
+- [ ] プライバシーマニフェスト `PrivacyInfo.xcprivacy`: トラッキングなし、収集データなし、Required Reason API の直接利用なし
+- [ ] `ITSAppUsesNonExemptEncryption` = NO（独自暗号化なし）
+
+第三者 SDK はありません。広告 SDK、解析 SDK、クラッシュ収集 SDK も入れていません。
+
+---
+
+## 年齢制限指定
+
+- 漫画またはファンタジーバイオレンス: なし
+- リアルな暴力: なし
+- 長期にわたる激しいバイオレンス: なし
+- 性的内容またはヌード: なし
+- 冒涜的または下品なユーモア: なし
+- ホラー / 恐怖: なし
+- 医療 / 治療情報: なし（豆知識に一般的なコーヒーの話はありますが、診断や治療の助言ではありません）
+- アルコール、タバコ、薬物: なし
+- ギャンブル: なし
+- コンテスト: なし
+- 無制限の Web アクセス: なし
+- 年齢: 4+
+
+---
+
+## 審査メモ（App Review Notes）
+
+```
+SoloMeet (ソロ会議) 1.0.0 is a local-only habit app. No login is required.
+
+How to review:
+1. Launch the app. On first launch, iOS asks for notification permission. Allowing it schedules local reminders at 7:00 and 18:00. Denying it does not block any other feature.
+2. Home shows the current task goal. Tap the coffee cup, choose a result, and save.
+3. Tasks tab: add or delete tasks.
+4. Tips tab: completing a task unlocks one coffee fact.
+5. Profile tab: Notification Settings, Help (support URL), and Privacy Policy.
+
+Notes:
+- All data is stored on device with SwiftData. There is no developer server, account, ads, analytics, or tracking.
+- Notifications are local only. The app does not use remote push.
+- Version 1.0 has no In-App Purchases, subscriptions, or tip jar.
+- Support: https://www.givetex.org/apps/solomeet/support/
+- Privacy: https://www.givetex.org/apps/solomeet/privacy/
+- Contact: contact[at]givetex.org
+- The UI language is Japanese.
 ```
 
 ---
 
-## ✅ チェックリスト
+## スクリーンショット（6.9インチ必須）
 
-- [ ] App Store Connect にアプリ登録
-- [ ] アプリ名・サブタイトル設定
-- [ ] 説明文をコピペ
-- [ ] キーワード設定
-- [ ] サポートURL設定
-- [ ] プライバシーポリシー設定
-- [ ] スクリーンショット5枚アップロード
-- [ ] プレビュー画像（3.5/5.5インチ用）作成
-- [ ] アイコン1024x1024px アップロード
-- [ ] 提出前にプレビュー確認
+App Store Connect では 6.9 インチ（1320 × 2868 または 1290 × 2796）のスクリーンショットが必要です。実機またはシミュレータで以下を撮影してください。
+
+1. ホーム：ゴール表示とコーヒーカップ
+2. 進捗ダイアログ：達成 / 一部達成 / 未達成
+3. タスク一覧
+4. 豆知識（1件以上アンロックした状態）
+5. プロフィールと記録
+
+プレースホルダーや「広告スペース」は写さないでください。
+
+---
+
+## 輸出コンプライアンス
+
+- 独自の暗号化なし
+- HTTPS 以外の暗号化なし
+- `ITSAppUsesNonExemptEncryption` = NO
+
+---
+
+## 提出前チェックリスト
+
+- [ ] App Store Connect に Bundle ID `com.fumiakiMogi777.SoloMeet` でアプリ登録
+- [ ] アプリ名・サブタイトル・説明文・キーワードを設定
+- [ ] サポート URL / プライバシーポリシー URL を設定
+- [ ] App のプライバシーで「データを収集していない」を選択
+- [ ] 6.9インチのスクリーンショットをアップロード
+- [ ] 1024×1024 の本番アイコンが表示されることを確認
+- [ ] 審査メモを貼り付け
+- [ ] ビルド 1.0.0 (1) を選択して提出

@@ -194,6 +194,19 @@ struct UserProfileView: View {
                                     }
                                 }
                             )
+
+                            Divider()
+                                .padding(.vertical, 0)
+
+                            SettingRowView(
+                                title: "プライバシーポリシー",
+                                icon: "hand.raised.fill",
+                                action: {
+                                    if let url = URL(string: "https://www.givetex.org/apps/solomeet/privacy/") {
+                                        openURL(url)
+                                    }
+                                }
+                            )
                         }
                         .background(Color.white)
                         .cornerRadius(12)
@@ -209,22 +222,6 @@ struct UserProfileView: View {
             .sheet(isPresented: $showSettings) {
                 SettingsView()
             }
-        }
-    }
-
-    private func formattedLastLogin(_ date: Date?) -> String {
-        guard let date = date else { return "-" }
-
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.locale = Locale(identifier: "ja_JP")
-
-        if Calendar.current.isDateInToday(date) {
-            return "今日"
-        } else if Calendar.current.isDateInYesterday(date) {
-            return "昨日"
-        } else {
-            return formatter.string(from: date)
         }
     }
 }
@@ -291,5 +288,5 @@ struct SettingRowView: View {
 
 #Preview {
     UserProfileView()
-        .modelContainer(for: UserProfile.self, inMemory: true)
+        .modelContainer(for: [HabitTask.self, MeetingLog.self, UserProfile.self, CoffeeTip.self], inMemory: true)
 }

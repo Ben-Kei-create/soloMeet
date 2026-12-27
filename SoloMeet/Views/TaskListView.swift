@@ -25,7 +25,7 @@ struct TaskListView: View {
                     .frame(maxWidth: .infinity)
                     .padding(40)
                 } else {
-                    ForEach(tasks, id: \.self) { task in
+                    ForEach(tasks) { task in
                         TaskRowView(task: task)
                     }
                     .onDelete(perform: deleteTask)
@@ -43,6 +43,9 @@ struct TaskListView: View {
             }
             .sheet(isPresented: $showNewTaskSheet) {
                 NewTaskSheetView(isPresented: $showNewTaskSheet)
+            }
+            .onAppear {
+                tasks.forEach { $0.refreshForNewDay() }
             }
         }
     }
@@ -176,5 +179,5 @@ struct NewTaskSheetView: View {
 
 #Preview {
     TaskListView()
-        .modelContainer(for: HabitTask.self, inMemory: true)
+        .modelContainer(for: [HabitTask.self, MeetingLog.self, UserProfile.self, CoffeeTip.self], inMemory: true)
 }
